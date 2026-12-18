@@ -8,6 +8,7 @@
   "email": "mehrab@occ-can.com",
   "phone": "647-833-1251",
   "facebook": "https://www.facebook.com/profile.php?id=61595528351070",
+  "vendorForm": "https://docs.google.com/forms/d/e/1FAIpQLScHEClp1xV0CK6u34SDKdg9xr2-G_r5Ehi11X3lVwH2JgSOdQ/viewform",
   "vendors": [
     { "name": "QA Design", "stall": "16 & 17" },
     { "name": "Nura Apparel", "stall": "31" }

@@ -141,6 +141,9 @@ button {
   transform: translateY(-2px);
   filter: brightness(1.1);
 }
+.mobile-vendor {
+  display: none;
+}
 .top {
   min-height: 46px;
   padding: 0 20px;
@@ -538,6 +541,10 @@ h3 {
   }
   .logo {
     width: 115px;
+  }
+  .mobile-vendor {
+    display: block;
+    color: var(--red);
   }
   .top {
     display: none;

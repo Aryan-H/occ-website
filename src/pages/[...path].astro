@@ -164,6 +164,7 @@ const contact = page === "contact";
               {pages[key as keyof typeof pages][0][i]}
             </a>
           ))}
+          <a class="mobile-vendor" href={e.vendorForm}>{vendor} ↗</a>
         </nav>
         <details class="language">
           <summary>
@@ -180,7 +181,7 @@ const contact = page === "contact";
             </a>
           </div>
         </details>
-        <a class="btn top" href={url("eid-mela") + "#vendors"}>
+        <a class="btn top" href={e.vendorForm}>
           {vendor}
           <ArrowUpRight />
         </a>
@@ -300,7 +301,7 @@ const contact = page === "contact";
                       </div>
                     ))}
                   </div>
-                  <a class="btn gold" href={url("eid-mela") + "#vendors"}>
+                  <a class="btn gold" href={e.vendorForm}>
                     {vendor}
                     <ArrowRight />
                   </a>
@@ -309,14 +310,14 @@ const contact = page === "contact";
                 <>
                   <p>
                     {t(
-                      "Contact Mehrab Hussain for the stall plan, pricing and reservations. Include your business name and what you plan to sell.",
-                      "স্টলের নকশা, মূল্য ও বুকিংয়ের জন্য মেহরাব হোসেনের সঙ্গে যোগাযোগ করুন। ব্যবসার নাম ও পণ্যের বিবরণ দিন।",
+                      "Fill out the vendor form to request a stall. For questions about pricing or the floor plan, email Mehrab Hussain.",
+                      "স্টলের জন্য আবেদন করতে ফর্মটি পূরণ করুন। মূল্য বা স্টলের নকশা সম্পর্কে জানতে মেহরাব হোসেনকে ইমেইল করুন।",
                     )}
                   </p>
                   <div class="actions">
-                    <a class="btn gold" href={"tel:+1" + e.phone}>
-                      <Phone />
-                      {e.phone}
+                    <a class="btn gold" href={e.vendorForm}>
+                      {t("Open Vendor Form", "আবেদন ফর্ম খুলুন")}
+                      <ArrowUpRight />
                     </a>
                     <a
                       class="btn outline"
@@ -387,10 +388,12 @@ const contact = page === "contact";
             ) : (
               !upcoming && (
                 <div class="actions">
-                  <a class="btn" href={"tel:+1" + e.phone}>
-                    <Phone />
-                    {e.phone}
-                  </a>
+                  {contact && (
+                    <a class="btn" href={"tel:+1" + e.phone}>
+                      <Phone />
+                      {e.phone}
+                    </a>
+                  )}
                   <a class="btn" href={"mailto:" + e.email}>
                     <Mail />
                     {e.email}
