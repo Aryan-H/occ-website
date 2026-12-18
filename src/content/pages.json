@@ -1,0 +1,57 @@
+{
+  "about": [
+    ["About Us", "আমাদের সম্পর্কে"],
+    [
+      "OCC Canada is a Toronto-area nonprofit that brings neighbours and small businesses together through community events.",
+      "ওসিসি কানাডা টরন্টো এলাকার একটি অলাভজনক সংগঠন। বিভিন্ন আয়োজনের মাধ্যমে আমরা স্থানীয় মানুষ ও ক্ষুদ্র ব্যবসায়ীদের একত্রিত করি।"
+    ],
+    [
+      "At our fairs, visitors can meet the people behind local brands, try new food and celebrate South Asian traditions with family and friends.",
+      "আমাদের মেলায় স্থানীয় উদ্যোক্তাদের সঙ্গে পরিচিত হোন, নতুন খাবারের স্বাদ নিন এবং পরিবার ও বন্ধুদের সঙ্গে দক্ষিণ এশিয়ার ঐতিহ্য উদ্‌যাপন করুন।"
+    ]
+  ],
+  "consultancy": [
+    ["Consultancy", "পরামর্শ সেবা"],
+    [
+      "Thinking about hosting a community fair or setting up your first stall? Talk to Mehrab about your idea, budget and timeline.",
+      "মেলা আয়োজনের কথা ভাবছেন বা প্রথমবার স্টল দিতে চান? আপনার পরিকল্পনা, বাজেট ও সময় নিয়ে মেহরাবের সঙ্গে কথা বলুন।"
+    ],
+    [
+      "For vendor inquiries, tell us what you sell and how much space you need. For event planning, include the location and expected number of guests.",
+      "স্টলের জন্য আপনার পণ্য ও প্রয়োজনীয় জায়গার বিবরণ দিন। অনুষ্ঠান আয়োজনের জন্য স্থান ও সম্ভাব্য অতিথির সংখ্যা জানান।"
+    ]
+  ],
+  "social-events": [
+    ["Social Event Management", "সামাজিক অনুষ্ঠান ব্যবস্থাপনা"],
+    [
+      "Planning a cultural program, family celebration or community gathering in the Toronto area? Get in touch to discuss the venue, vendors and schedule.",
+      "টরন্টো এলাকায় সাংস্কৃতিক অনুষ্ঠান, পারিবারিক উৎসব বা সামাজিক মিলনমেলার পরিকল্পনা করছেন? ভেন্যু, স্টল ও সময়সূচি নিয়ে কথা বলতে যোগাযোগ করুন।"
+    ],
+    [
+      "Share your preferred dates, guest count and any arrangements you’ve already made so we can discuss where you need help.",
+      "আপনার পছন্দের তারিখ, অতিথির সংখ্যা এবং ইতিমধ্যে কী ব্যবস্থা করেছেন তা জানান।"
+    ]
+  ],
+  "contact": [
+    ["Contact Us", "যোগাযোগ"],
+    [
+      "Reach Mehrab Hussain directly for event questions, stall reservations or help planning a gathering.",
+      "অনুষ্ঠান, স্টল বুকিং বা আয়োজনের বিষয়ে সরাসরি মেহরাব হোসেনের সঙ্গে যোগাযোগ করুন।"
+    ]
+  ],
+  "past-events": [
+    ["Toronto Trade Fair 2025", "টরন্টো বাণিজ্য মেলা ২০২৫"],
+    [
+      "Sunday, February 9, 2025 · Noon – 8 PM",
+      "রবিবার, ৯ ফেব্রুয়ারি ২০২৫ · দুপুর ১২টা – রাত ৮টা"
+    ],
+    [
+      "Immigration Resource Centre (CICS) · 2330 Midland Avenue, Scarborough, ON M1S 5G5",
+      "ইমিগ্রেশন রিসোর্স সেন্টার (CICS) · ২৩৩০ মিডল্যান্ড অ্যাভিনিউ, স্কারবরো, অন্টারিও M1S 5G5"
+    ],
+    [
+      "OCC Canada invited local entrepreneurs to showcase their products in Scarborough. The fair listed Doly Begum, MPP for Scarborough Southwest, as chief guest.",
+      "ওসিসি কানাডা স্থানীয় উদ্যোক্তাদের স্কারবরোতে পণ্য প্রদর্শনের আমন্ত্রণ জানায়। ঘোষিত প্রধান অতিথি ছিলেন স্কারবরো সাউথওয়েস্টের এমপিপি ডলি বেগম।"
+    ]
+  ]
+}

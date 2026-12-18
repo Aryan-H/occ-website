@@ -1,0 +1,21 @@
+{
+  "title": ["Pre-Ramadan", "রমজান-পূর্ব"],
+  "name": ["Eid Mela", "ঈদ মেলা"],
+  "start": "2027-01-31T12:00:00-05:00",
+  "end": "2027-01-31T22:00:00-05:00",
+  "venue": ["Kennedy Convention Centre", "কেনেডি কনভেনশন সেন্টার"],
+  "address": "1199 Kennedy Rd, Scarborough, ON M1P 2L2",
+  "email": "mehrab@occ-can.com",
+  "phone": "647-833-1251",
+  "facebook": "https://www.facebook.com/profile.php?id=61595528351070",
+  "vendors": [
+    { "name": "QA Design", "stall": "16 & 17" },
+    { "name": "Nura Apparel", "stall": "31" }
+  ],
+  "categories": [
+    ["Clothing & Fashion", "পোশাক ও ফ্যাশন"],
+    ["Jewellery & Accessories", "গয়না ও সাজসজ্জা"],
+    ["Food Stalls", "খাবারের স্টল"],
+    ["Fragrances", "সুগন্ধি"]
+  ]
+}

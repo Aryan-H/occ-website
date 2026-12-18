@@ -1,0 +1,479 @@
+---
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource-variable/noto-sans-bengali";
+import "../style.css";
+import {
+  ChevronDown,
+  Globe,
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  Clock,
+  MapPin,
+  Ticket,
+  CalendarPlus,
+  Menu,
+  Phone,
+  Mail,
+  Images,
+  Store,
+} from "@lucide/astro";
+import e from "../content/event.json";
+import pages from "../content/pages.json";
+export function getStaticPaths() {
+  return ["", "bn/"].flatMap((prefix) =>
+    ["", "eid-mela", "upcoming-events", ...Object.keys(pages)].map((page) => ({
+      params: { path: (prefix + page).replace(/\/$/, "") || undefined },
+      props: { page, bn: !!prefix },
+    })),
+  );
+}
+const { page, bn } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const url = (slug = "", bangla = bn) =>
+  base + (bangla ? "bn/" : "") + (slug ? slug + "/" : "");
+const i = bn ? 1 : 0;
+const t = (en: string, bangla: string) => (bn ? bangla : en);
+const home = !page,
+  mela = page === "eid-mela",
+  upcoming = page === "upcoming-events",
+  past = page === "past-events";
+const copy = pages[page as keyof typeof pages];
+const eventName = e.title[i] + " " + e.name[i];
+const soon = t("Upcoming Events", "আসন্ন অনুষ্ঠান"),
+  archive = t("Past Events", "অতীতের অনুষ্ঠান");
+const title = upcoming ? soon : copy?.[0][i] || eventName;
+const groups = [
+  {
+    label: t("Events", "অনুষ্ঠান"),
+    links: [
+      ["eid-mela", eventName],
+      ["upcoming-events", soon],
+      ["past-events", archive],
+    ],
+  },
+  {
+    label: t("Services", "সেবা"),
+    links: ["consultancy", "social-events"].map((p) => [
+      p,
+      pages[p as keyof typeof pages][0][i],
+    ]),
+  },
+];
+const format = (iso: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(iso).toLocaleString(t("en-US", "bn-BD"), {
+    timeZone: "America/Toronto",
+    ...options,
+  });
+function time(iso: string) {
+  const value = format(iso, {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  if (!bn) return value;
+  const hour = Number(
+    new Date(iso).toLocaleString("en-US", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone: "America/Toronto",
+    }),
+  );
+  const period =
+    hour < 5
+      ? "রাত"
+      : hour < 12
+        ? "সকাল"
+        : hour < 15
+          ? "দুপুর"
+          : hour < 18
+            ? "বিকেল"
+            : hour < 20
+              ? "সন্ধ্যা"
+              : "রাত";
+  return period + " " + value.replace(/\s*(AM|PM)/, "");
+}
+const day = format(e.start, { weekday: "long" }),
+  date = format(e.start, { month: "long", day: "numeric", year: "numeric" });
+const hours = time(e.start) + " – " + time(e.end);
+const map =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent(e.venue[0] + ", " + e.address);
+const facts = [
+  [CalendarDays, day, date],
+  [Clock, t("Event Time", "সময়"), hours],
+  [
+    MapPin,
+    e.venue[i],
+    bn ? "১১৯৯ কেনেডি রোড, স্কারবরো" : e.address.split(", ON")[0],
+  ],
+  [
+    Ticket,
+    t("Free Entry", "প্রবেশ বিনামূল্যে"),
+    t("Everyone welcome", "সবার জন্য উন্মুক্ত"),
+  ],
+] as const;
+const vendor = t("Become a Vendor", "স্টল বুক করুন");
+const contact = page === "contact";
+---
+
+<!doctype html>
+<html lang={t("en", "bn")}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | OCC Canada</title>
+    <meta
+      name="description"
+      content={
+        copy?.[1][i] ||
+        [eventName, date, hours, e.venue[i], e.address].join(" · ")
+      }
+    />
+    <link rel="icon" href={base + "occ.svg"} />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href={url()}>
+          <img class="logo" src={base + "occ.svg"} alt="OCC Canada" />
+        </a>
+        <nav id="navigation">
+          <a class:list={{ active: home }} href={url()}>
+            {t("Home", "হোম")}
+          </a>
+          {groups.map((g) => (
+            <details>
+              <summary
+                class:list={{ active: g.links.some(([key]) => page === key) }}
+              >
+                {g.label}
+                <ChevronDown />
+              </summary>
+              <div class="drop">
+                {g.links.map(([key, label]) => (
+                  <a href={url(key)}>{label}</a>
+                ))}
+              </div>
+            </details>
+          ))}
+          {["about", "contact"].map((key) => (
+            <a class:list={{ active: key === page }} href={url(key)}>
+              {pages[key as keyof typeof pages][0][i]}
+            </a>
+          ))}
+        </nav>
+        <details class="language">
+          <summary>
+            <Globe />
+            {t("English", "বাংলা")}
+            <ChevronDown />
+          </summary>
+          <div class="drop">
+            <a lang="en" href={url(page, false)}>
+              English
+            </a>
+            <a lang="bn" href={url(page, true)}>
+              বাংলা
+            </a>
+          </div>
+        </details>
+        <a class="btn top" href={url("eid-mela") + "#vendors"}>
+          {vendor}
+          <ArrowUpRight />
+        </a>
+        <button
+          aria-label={t("Menu", "মেনু")}
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <Menu />
+        </button>
+      </div>
+    </header>
+    <main>
+      {home || mela ? (
+        <>
+          <section class="hero">
+            <img
+              class="art"
+              src={base + "skyline.jpg"}
+              alt=""
+              fetchpriority="high"
+            />
+            <div class="wrap">
+              <div class="kicker">
+                {home
+                  ? t("Featured event", "বিশেষ আয়োজন")
+                  : t("OCC Canada presents", "ওসিসি কানাডার আয়োজন")}
+              </div>
+              <h1>
+                {e.title[i]}
+                <em>{e.name[i]}</em>
+              </h1>
+              <div class="tag">
+                {[
+                  t("Shop", "কেনাকাটা"),
+                  t("Eat", "খাবার"),
+                  t("Explore", "আবিষ্কার"),
+                  t("Celebrate", "উৎসব"),
+                ].map((word) => (
+                  <span>{word}</span>
+                ))}
+              </div>
+              <div class="actions">
+                <a class="btn gold" href={mela ? map : url("eid-mela")}>
+                  {mela
+                    ? t("Get Directions", "পথনির্দেশ")
+                    : t("View Event Details", "বিস্তারিত দেখুন")}
+                  <ArrowRight />
+                </a>
+                <a class="btn outline" download href={base + "mela.ics"}>
+                  <CalendarPlus />
+                  {t("Add to Calendar", "ক্যালেন্ডারে যোগ করুন")}
+                </a>
+              </div>
+            </div>
+          </section>
+          <div class="facts">
+            <div class="wrap">
+              {facts.map(([Icon, a, b], index) => (
+                <div>
+                  <Icon />
+                  <div>
+                    <strong>{a}</strong>
+                    {index === 2 ? <a href={map}>{b}</a> : <span>{b}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <section class="wrap block">
+            <div class="ornament">✦</div>
+            <h2>{t("What to Expect", "মেলায় যা থাকছে")}</h2>
+            <div class="grid">
+              {e.categories.map((c, j) => (
+                <figure>
+                  <img src={base + "shop" + j + ".webp"} alt="" />
+                  <figcaption>{c[i]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+          {mela && (
+            <section class="wrap block">
+              <h2>{t("Featured Vendors", "বিশেষ বিক্রেতা")}</h2>
+              <div class="pair">
+                {e.vendors.map((v) => (
+                  <article>
+                    <Store />
+                    <h3>{v.name}</h3>
+                    {t("Stall", "স্টল")} {v.stall}
+                  </article>
+                ))}
+              </div>
+              <p>
+                {t("Visit the Mela at", "মেলার ঠিকানা")}{" "}
+                <a href={map}>{e.address} ↗</a>
+              </p>
+            </section>
+          )}
+          <section class="band" id="vendors">
+            <div class="wrap block">
+              <h2>
+                {mela ? vendor : t("Countdown to the Mela", "মেলা শুরু হতে বাকি")}
+              </h2>
+              {home ? (
+                <>
+                  <div id="clock" data-start={e.start} data-end={e.end}>
+                    {[
+                      t("Days", "দিন"),
+                      t("Hours", "ঘণ্টা"),
+                      t("Minutes", "মিনিট"),
+                      t("Seconds", "সেকেন্ড"),
+                    ].map((label) => (
+                      <div>
+                        <strong>–</strong>
+                        {label}
+                      </div>
+                    ))}
+                  </div>
+                  <a class="btn gold" href={url("eid-mela") + "#vendors"}>
+                    {vendor}
+                    <ArrowRight />
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p>
+                    {t(
+                      "Contact Mehrab Hussain for the stall plan, pricing and reservations. Include your business name and what you plan to sell.",
+                      "স্টলের নকশা, মূল্য ও বুকিংয়ের জন্য মেহরাব হোসেনের সঙ্গে যোগাযোগ করুন। ব্যবসার নাম ও পণ্যের বিবরণ দিন।",
+                    )}
+                  </p>
+                  <div class="actions">
+                    <a class="btn gold" href={"tel:+1" + e.phone}>
+                      <Phone />
+                      {e.phone}
+                    </a>
+                    <a
+                      class="btn outline"
+                      href={"mailto:" + e.email + "?subject=Eid%20Mela%20stall"}
+                    >
+                      <Mail />
+                      {e.email}
+                    </a>
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+          {home && (
+            <section class="wrap block">
+              <h2>OCC Canada</h2>
+              <p>{pages.about[1][i]}</p>
+              <div class="links">
+                {[
+                  ...groups[1].links,
+                  ["past-events", pages["past-events"][0][i]],
+                ].map(([key, label]) => (
+                  <a href={url(key)}>{label} ↗</a>
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <>
+          <section class="hero mini">
+            <img class="art" src={base + "skyline.jpg"} alt="" />
+            <div class="wrap">
+              <div class="kicker">{past ? archive : "OCC Canada"}</div>
+              <h1>{title}</h1>
+            </div>
+          </section>
+          <section class="wrap block text">
+            {upcoming ? (
+              <>
+                <h2>{eventName}</h2>
+                <p>
+                  {day}, {date} · {hours}
+                  <br />
+                  {e.venue[i]} · {e.address}
+                </p>
+                <a class="btn" href={url("eid-mela")}>
+                  {t("View Event Details", "বিস্তারিত দেখুন")}
+                  <ArrowRight />
+                </a>
+              </>
+            ) : (
+              copy.slice(1).map((row) => <p>{row[i]}</p>)
+            )}
+            {past ? (
+              <div class="pair">
+                {[
+                  [Store, t("Vendor directory", "বিক্রেতার তালিকা")],
+                  [Images, t("Photo gallery", "ছবির গ্যালারি")],
+                ].map(([Icon, label]) => (
+                  <article>
+                    <Icon />
+                    <h3>{label}</h3>
+                    {t("Coming soon", "শীঘ্রই আসছে")}
+                  </article>
+                ))}
+              </div>
+            ) : (
+              !upcoming && (
+                <div class="actions">
+                  <a class="btn" href={"tel:+1" + e.phone}>
+                    <Phone />
+                    {e.phone}
+                  </a>
+                  <a class="btn" href={"mailto:" + e.email}>
+                    <Mail />
+                    {e.email}
+                  </a>
+                  {contact && <a href={e.facebook}>Facebook ↗</a>}
+                </div>
+              )
+            )}
+          </section>
+        </>
+      )}
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© OCC Canada</span>
+        <a href={url("about")}>{pages.about[0][i]}</a>
+        <a href={url("contact")}>{pages.contact[0][i]}</a>
+        <a href={e.facebook}>Facebook ↗</a>
+      </div>
+    </footer>
+    <script>
+      const nav = document.querySelector("nav")!;
+      const menu = document.querySelector("button")!;
+      const close = () => {
+        nav.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+      };
+      menu.onclick = () =>
+        menu.setAttribute(
+          "aria-expanded",
+          String(nav.classList.toggle("open")),
+        );
+      document.addEventListener("click", (ev) => {
+        const target = ev.target as Element;
+        document.querySelectorAll("details").forEach((d) => {
+          if (!d.contains(target)) d.open = false;
+        });
+        if (!target.closest("nav,button")) close();
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          document.querySelectorAll("details").forEach((d) => (d.open = false));
+          close();
+        }
+      });
+      const clock = document.getElementById("clock");
+      if (clock) {
+        const bn = document.documentElement.lang === "bn";
+        function update() {
+          const diff = Math.floor(
+            (Date.parse(clock!.dataset.start!) - Date.now()) / 1000,
+          );
+          if (diff <= 0) {
+            const live = Date.now() < Date.parse(clock!.dataset.end!);
+            clock!.previousElementSibling!.textContent = live
+              ? bn
+                ? "মেলা চলছে"
+                : "The Mela is open"
+              : bn
+                ? "মেলা শেষ হয়েছে"
+                : "The Mela has ended";
+            clock!.remove();
+            if (!live) document.querySelector("#vendors .btn")?.remove();
+            return;
+          }
+          const values = [
+            Math.floor(diff / 86400),
+            Math.floor(diff / 3600) % 24,
+            Math.floor(diff / 60) % 60,
+            diff % 60,
+          ];
+          clock!
+            .querySelectorAll("strong")
+            .forEach(
+              (el, j) =>
+                (el.textContent = values[j].toLocaleString(bn ? "bn" : "en", {
+                  minimumIntegerDigits: 2,
+                })),
+            );
+          setTimeout(update, 1000);
+        }
+        update();
+      }
+    </script>
+  </body>
+</html>

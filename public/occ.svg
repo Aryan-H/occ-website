@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 112">
+ <g stroke="#082678" stroke-width="16" fill="none"><circle cx="98" cy="37" r="27"/><path d="M188 18a27 27 0 1 0 0 38M255 18a27 27 0 1 0 0 38"/></g>
+ <path fill="#e01826" d="M45 66 19 69l3-7L2 49l8-3-4-14 15 4 4-7 10 12-7-29 11 6L46 1l8 17 10-6-6 24q-2 16 7 24L49 64l2 9-6 1Z"/>
+ <path stroke="white" stroke-width="3" fill="#dc1122" d="M11 85Q131 18 308 75 156 37 27 102l3-16Z"/>
+ <text x="60" y="109" font-family="Georgia,serif" font-weight="bold" font-size="34" letter-spacing="5" fill="#071c60">CANADA</text>
+</svg>
